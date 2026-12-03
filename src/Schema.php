@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace G8Scope\Contracts;
+namespace Bliptrace\Contracts;
 
 use InvalidArgumentException;
 
 /**
- * Locator + decoder for the versioned g8scope error-envelope JSON Schema.
+ * Locator + decoder for the versioned Bliptrace error-envelope JSON Schema.
  *
  * This is the Composer consumption surface (spec §10, §20.1): bliptrace-core and
  * bliptrace-app derive their envelope DTOs from the schema returned here, instead of

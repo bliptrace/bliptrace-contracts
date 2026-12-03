@@ -1,6 +1,6 @@
 # OTLP ↔ envelope mapping (P3)
 
-> Reference mapping between the g8scope error envelope (§10) and the OpenTelemetry data model, for
+> Reference mapping between the Bliptrace error envelope (§10) and the OpenTelemetry data model, for
 > the P3 **OTLP-compatible ingest endpoint** (features §3). This is a design reference, not a frozen
 > contract — the concrete wiring lands with the api's OTLP endpoint and may refine these choices.
 
@@ -8,7 +8,7 @@
 
 An error maps most naturally to an OpenTelemetry **LogRecord** that carries the exception
 semantic-convention attributes (`exception.*`). When trace IDs are present, the LogRecord is
-correlated to a span; an equivalent representation is a span **exception event**. g8scope ingests the
+correlated to a span; an equivalent representation is a span **exception event**. Bliptrace ingests the
 LogRecord form.
 
 ## Field mapping (envelope → OTLP)
@@ -19,9 +19,9 @@ LogRecord form.
 | `level` | `LogRecord.SeverityNumber` + `SeverityText` | see severity table |
 | `exception.type` | attribute `exception.type` | |
 | `exception.message` | attribute `exception.message` | |
-| `exception.frames[]` | attribute `exception.stacktrace` | rendered per runtime; `in_app` preserved in `g8scope.frames` |
-| `event_id` | attribute `g8scope.event_id` (+ `LogRecord` dedup key) | idempotency key |
-| `fingerprint_hint` | attribute `g8scope.fingerprint_hint` | optional grouping override |
+| `exception.frames[]` | attribute `exception.stacktrace` | rendered per runtime; `in_app` preserved in `bliptrace.frames` |
+| `event_id` | attribute `bliptrace.event_id` (+ `LogRecord` dedup key) | idempotency key |
+| `fingerprint_hint` | attribute `bliptrace.fingerprint_hint` | optional grouping override |
 | `runtime.name` / `runtime.version` | `process.runtime.name` / `process.runtime.version` (Resource) | drives normaliser |
 | `sdk.name` / `sdk.version` | `telemetry.sdk.name` / `telemetry.sdk.version` (Resource) | |
 | `environment` | `deployment.environment` (Resource) | |
@@ -56,5 +56,5 @@ not a separate pipeline.
 ## Open questions (resolve when building the api OTLP endpoint)
 
 - Stacktrace fidelity: parse `exception.stacktrace` string back into structured frames, or require
-  the `g8scope.frames` attribute for full grouping quality?
+  the `bliptrace.frames` attribute for full grouping quality?
 - Metrics/traces beyond errors are out of scope here — this mapping covers error capture only.

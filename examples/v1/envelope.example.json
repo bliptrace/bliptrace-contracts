@@ -3,7 +3,7 @@
   "event_id": "9f1c0a7e-1f2b-4d3e-9a8b-2c4d5e6f7a8b",
   "occurred_at": "2026-06-25T09:14:32.521Z",
   "runtime": { "name": "php", "version": "8.3.7" },
-  "sdk": { "name": "g8scope-laravel", "version": "1.0.0" },
+  "sdk": { "name": "bliptrace-laravel", "version": "1.0.0" },
   "environment": "production",
   "release": "osc-portal@2026.06.21",
   "level": "error",

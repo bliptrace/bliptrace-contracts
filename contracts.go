@@ -1,4 +1,4 @@
-// Package contracts is the source of truth for the g8scope error envelope.
+// Package contracts is the source of truth for the Bliptrace error envelope.
 //
 // The canonical artifact is the JSON Schema under schema/. This package embeds it
 // and offers Validate helpers + typed Go structs so Go consumers (bliptrace-api) can

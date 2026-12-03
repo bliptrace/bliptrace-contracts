@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 `bliptrace-contracts` is the **source of truth for the error envelope** — the single language-neutral
-wire contract for g8scope (Developers Hub Sdn Bhd). It is **not a service**; it is a **versioned
+wire contract for Bliptrace (Developers Hub Sdn Bhd). It is **not a service**; it is a **versioned
 dependency** pinned by every other repo so the API, web/core and all SDKs agree on one shape.
 
 The canonical artifact is the **JSON Schema** at `schema/v1/envelope.schema.json`. Everything else

@@ -37,7 +37,7 @@ SDK and the web agree on the keys.
 
 - Queue / command / log panels (bliptrace-app#49, P2) — add `context.{job, command, log}`
   blocks in a later minor when those runtimes are prioritised.
-- RUM / web-vitals / system metrics — these are g8scope **P3** (APM/RUM), not the
+- RUM / web-vitals / system metrics — these are Bliptrace **P3** (APM/RUM), not the
   error envelope.
 
 ## Roll-out (per CLAUDE.md cross-repo rule)

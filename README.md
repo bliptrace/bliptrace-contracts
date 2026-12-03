@@ -1,7 +1,7 @@
 # bliptrace-contracts
 
-The **source of truth** for the g8scope **error envelope** — the language-neutral wire contract every
-SDK, the ingest API, and the fingerprinter agree on. Part of the [g8scope](https://g8suite.com)
+The **source of truth** for the Bliptrace **error envelope** — the language-neutral wire contract every
+SDK, the ingest API, and the fingerprinter agree on. Part of the [Bliptrace](https://g8suite.com)
 platform by Developers Hub Sdn Bhd.
 
 > This repo is **not deployed**. It is a **versioned dependency** that every consumer pins, so the
@@ -14,8 +14,8 @@ platform by Developers Hub Sdn Bhd.
 | `schema/v1/envelope.schema.json` | The canonical envelope JSON Schema (draft 2020-12) — **the contract** |
 | `examples/v1/envelope.example.json` | A conforming example envelope |
 | `contracts.go` / `envelope.go` | Go: embedded schema, version-routing validator, typed `Envelope` structs |
-| `src/Schema.php` | PHP/Composer: locate + decode the schema (`G8Scope\Contracts\Schema`) |
-| `composer.json` | Composer package `g8scope/contracts` |
+| `src/Schema.php` | PHP/Composer: locate + decode the schema (`Bliptrace\Contracts\Schema`) |
+| `composer.json` | Composer package `bliptrace/contracts` |
 | `VERSION` | Current contract version (semver) |
 | `docs/versioning.md` · `docs/otlp-mapping.md` | Versioning + pinning policy · OTLP ↔ envelope mapping (P3) |
 
@@ -62,11 +62,11 @@ Add the repo as a Composer VCS source, then require it (private repo — git aut
 ```
 
 ```bash
-composer require g8scope/contracts:^1.0
+composer require bliptrace/contracts:^1.0
 ```
 
 ```php
-use G8Scope\Contracts\Schema;
+use Bliptrace\Contracts\Schema;
 
 $path  = Schema::path(1);              // absolute path to the v1 schema
 $array = Schema::decode(1);            // schema as an array (derive DTOs from this)
